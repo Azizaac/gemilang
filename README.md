@@ -1,57 +1,44 @@
-# ANAK GEMILANG — Agriculture Landing Page
+# ANAK GEMILANG — Landing Page Pertanian
 
-Landing page satu halaman berbahasa Indonesia untuk memperkenalkan identitas, profil, visi, misi, program, galeri visual, dan saluran komunikasi WhatsApp **Anak Gemilang** di bidang pertanian.
+Landing page resmi **ANAK GEMILANG** di bidang pertanian dengan pendekatan desain *Modern Organic Agriculture*: editorial, bersih, fokus pada kejelasan identitas serta jalur komunikasi langsung melalui WhatsApp.
 
-Proyek ini dibangun menggunakan **Next.js App Router**, **React**, **TypeScript (strict mode)**, **Tailwind CSS**, dan **Lucide React**, tanpa database, login, atau backend API.
-
----
-
-## Struktur Utama
-
-- `src/config/site.ts` — Konfigurasi environment variables (`NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_SITE_URL`).
-- `src/data/content.ts` — Seluruh konten statis halaman (mudah diperbarui tanpa mengubah komponen).
-- `src/types/content.ts` — Definisi tipe TypeScript untuk data konten.
-- `src/lib/whatsapp.ts` — Normalisasi nomor, validasi, dan generator URL `wa.me` ter-encode.
-- `src/components/layout/` — `Navbar.tsx` (sticky + active section + mobile drawer) & `Footer.tsx`.
-- `src/components/sections/` — `HeroSection`, `AboutSection`, `VisionMissionSection`, `ProgramsSection`, `ValuesSection`, `GallerySection`, `CtaSection`, `ContactSection`.
-- `src/components/ui/` — `LightboxModal`, `SectionHeader`, `PlaceholderBadge`, `CurrentYear`.
-- `src/components/whatsapp/` — `WhatsAppButton`, `FloatingWhatsApp`.
-- `public/images/brand/` — Logo resmi Anak Gemilang (`anak-gemilang-logo.webp`, `anak-gemilang-symbol.webp`) dan sampul Open Graph (`og-cover.jpg`).
+Dibangun menggunakan **Next.js 16 (App Router)**, **React 19**, **TypeScript (strict mode)**, **Tailwind CSS**, dan **Lucide React**, tanpa database, autentikasi, atau backend API.
 
 ---
 
-## Catatan Konten Placeholder
+## Struktur Halaman & Komponen
 
-Konten dan foto berikut masih bersifat **placeholder / visual ilustratif** sampai dikonfirmasi oleh pemilik proyek:
-1. Teks hero, profil/sejarah *Tentang Kami*, *Visi & Misi*, contoh *Program*, *Nilai Utama*, dan slogan CTA penutup di `src/data/content.ts`.
-2. Foto-foto pertanian di `public/images/hero/`, `public/images/about/`, `public/images/programs/`, dan `public/images/gallery/` (saat ini menggunakan visual ilustratif berlisensi terbuka dari Wikimedia Commons dengan keterangan eksplisit).
-3. Email, alamat fisik, tautan Google Maps, jam operasional, serta akun media sosial di `src/data/content.ts` (saat ini bernilai `null` / `[]` agar tidak menampilkan informasi fiktif).
+- `src/components/layout/Header.tsx` — Sticky header, logo resmi ANAK GEMILANG, navigasi anchor (`Beranda`, `Tentang`, `Layanan`, `Kontak`), CTA WhatsApp, serta mobile drawer aksesibel.
+- `src/components/sections/HeroSection.tsx` — Headline editorial (`Fraunces`), deskripsi singkat, CTA WhatsApp + tautan profil, serta visual lanskap pertanian dengan subtle parallax.
+- `src/components/sections/Marquee.tsx` — Teks berjalan horizontal berbasis CSS murni dengan dukungan `prefers-reduced-motion`.
+- `src/components/sections/AboutSection.tsx` — Pengenalan singkat ANAK GEMILANG bersama simbol resmi brand.
+- `src/components/sections/OfferingsSection.tsx` — Daftar topik diskusi/layanan dengan CTA WhatsApp kontekstual.
+- `src/components/sections/BenefitsSection.tsx` — Ringkasan pendekatan komunikasi yang lugas.
+- `src/components/sections/FinalCTA.tsx` — Ajakan penutup ke WhatsApp.
+- `src/components/layout/Footer.tsx` & `src/components/whatsapp/FloatingWhatsApp.tsx` — Footer minimalis dan tombol WhatsApp mengambang.
+- `src/data/siteContent.ts` — Sumber konten terpusat (lihat komentar `TODO` di berkas ini untuk pembaruan konten bisnis resmi).
 
 ---
 
-## Menjalankan Secara Lokal
+## Konfigurasi Environment
 
-1. Salin berkas contoh environment:
+1. Salin berkas contoh:
    ```bash
    cp .env.example .env.local
    ```
-2. Isi nomor WhatsApp resmi di `.env.local` (format internasional tanpa tanda `+`, spasi, atau tanda baca):
+2. Isi nomor WhatsApp resmi (format internasional tanpa `+`, spasi, atau tanda baca):
    ```env
    NEXT_PUBLIC_WHATSAPP_NUMBER=6281234567890
    NEXT_PUBLIC_SITE_URL=http://localhost:3000
    ```
-   *(Jika `NEXT_PUBLIC_WHATSAPP_NUMBER` dikosongkan, seluruh CTA WhatsApp otomatis berada dalam mode nonaktif yang aman dan peringatan development akan muncul.)*
-3. Jalankan server development:
-   ```bash
-   npm install
-   npm run dev
-   ```
+   *(Jika `NEXT_PUBLIC_WHATSAPP_NUMBER` kosong, seluruh tombol WhatsApp berada dalam kondisi nonaktif yang aman tanpa mengarah ke nomor contoh.)*
 
 ---
 
-## Pengujian & Quality Gates
+## Verifikasi & Pengujian
 
 ```bash
+npm install
 npm run lint
 npm run typecheck
 npm run test
@@ -60,12 +47,8 @@ npm run build
 
 ---
 
-## Deployment ke Vercel
+## Open TODO (Menunggu Konfirmasi Pemilik)
 
-1. Push source code ini ke repository GitHub Anda.
-2. Buka [Vercel](https://vercel.com), klik **Add New → Project**, lalu import repository GitHub tersebut.
-3. Pada bagian **Environment Variables**, tambahkan:
-   - `NEXT_PUBLIC_WHATSAPP_NUMBER` — nomor WhatsApp resmi (contoh: `6281234567890`)
-   - `NEXT_PUBLIC_SITE_URL` — URL produksi (contoh: `https://anak-gemilang.vercel.app` atau custom domain)
-4. Klik **Deploy**.
-5. Setelah deployment selesai, lakukan smoke test pada seluruh anchor menu, lightbox galeri, tampilan mobile/desktop, dan semua tautan WhatsApp.
+- Mengisi `NEXT_PUBLIC_WHATSAPP_NUMBER` dan `NEXT_PUBLIC_SITE_URL` di environment production (Vercel).
+- Mengganti foto ilustrasi di `public/images/hero/hero-agriculture.webp` apabila foto asli Gemilang sudah tersedia.
+- Menyesuaikan `offerings.items` dan `about.paragraphs` di `src/data/siteContent.ts` dengan daftar produk/layanan resmi Gemilang.

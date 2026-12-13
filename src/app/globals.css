@@ -1,40 +1,138 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f7f8f4;
-  --bg-surface: #ffffff;
-  --bg-tint: #eef2ea;
-  --forest-green: #173b2d;
-  --forest-deep: #112a20;
-  --agri-green: #238b57;
-  --agri-green-hover: #1b6f45;
-  --gold: #e6b13c;
-  --red-accent: #c6283d;
-  --body-text: #26332d;
-  --muted-text: #4e5e56;
-  --border-subtle: rgba(23, 59, 45, 0.12);
+  --forest: #183d2b;
+  --forest-deep: #112d20;
+  --leaf: #47764b;
+  --leaf-cta: #335c37;
+  --sage: #a7b98a;
+  --cream: #f2efe5;
+  --cream-tint: #e8e4d8;
+  --ink: #1c241d;
+  --muted: #4d594f;
+  --soil: #c0703a;
+  --white: #ffffff;
 }
 
 @theme inline {
-  --color-canvas: var(--bg-canvas);
-  --color-surface: var(--bg-surface);
-  --color-tint: var(--bg-tint);
-  --color-forest: var(--forest-green);
+  --color-forest: var(--forest);
   --color-forest-deep: var(--forest-deep);
-  --color-agri: var(--agri-green);
-  --color-agri-hover: var(--agri-green-hover);
-  --color-gold: var(--gold);
-  --color-accent-red: var(--red-accent);
-  --color-body: var(--body-text);
-  --color-muted: var(--muted-text);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-leaf: var(--leaf);
+  --color-leaf-cta: var(--leaf-cta);
+  --color-sage: var(--sage);
+  --color-cream: var(--cream);
+  --color-cream-tint: var(--cream-tint);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-soil: var(--soil);
+  --color-white: var(--white);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-serif, Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-canvas);
-  color: var(--body-text);
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Initial Hero Motion (non-blocking, compositor-friendly) */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-image-reveal {
+  from {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-fade-up {
+  animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 0.06s;
+}
+
+.hero-delay-2 {
+  animation-delay: 0.14s;
+}
+
+.hero-delay-3 {
+  animation-delay: 0.22s;
+}
+
+.hero-image-reveal {
+  animation: hero-image-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Progressive Scroll Reveal */
+.reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Seamless Horizontal Marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .marquee-track {
+    animation-duration: 32s;
+  }
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -49,23 +147,24 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
 
-body {
-  background-color: var(--bg-canvas);
-  color: var(--body-text);
-  font-family: var(--font-sans);
-  text-rendering: optimizeLegibility;
-}
+  .hero-fade-up,
+  .hero-image-reveal,
+  .reveal-pending {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 
-h1,
-h2,
-h3,
-h4,
-.font-heading {
-  font-family: var(--font-heading);
-}
+  .marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    transform: none;
+  }
 
-section[id] {
-  scroll-margin-top: 5.5rem;
+  .marquee-duplicate {
+    display: none;
+  }
 }

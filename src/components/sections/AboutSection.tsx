@@ -1,82 +1,49 @@
 import Image from "next/image";
-import { siteContent } from "@/data/content";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Reveal } from "@/components/motion/Reveal";
+import { siteContent } from "@/data/siteContent";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function AboutSection() {
-  const { about } = siteContent;
+  const { about, brand } = siteContent;
 
   return (
     <section
-      id="tentang-kami"
-      aria-labelledby="about-heading"
-      className="py-20 sm:py-28 lg:py-32"
+      id="tentang"
+      aria-labelledby="tentang-heading"
+      className="bg-cream py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-        <Reveal className="lg:col-span-6">
-          <figure className="relative">
-            <div
-              aria-hidden="true"
-              className="absolute -right-3 -bottom-3 hidden h-full w-full rounded-2xl border border-agri/30 sm:block"
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-8">
+        <RevealOnScroll className="lg:col-span-5">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-forest/10 bg-white px-8 py-12 text-center sm:px-12 sm:py-16">
+            <Image
+              src={brand.logoSymbol.src}
+              alt={brand.logoSymbol.alt}
+              width={brand.logoSymbol.width}
+              height={brand.logoSymbol.height}
+              loading="lazy"
+              className="h-28 w-auto object-contain sm:h-36"
             />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-tint shadow-[0_20px_50px_-24px_rgba(23,59,45,0.35)]">
-              <Image
-                src={about.image.src}
-                alt={about.image.alt}
-                width={about.image.width}
-                height={about.image.height}
-                loading="lazy"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
-              />
-            </div>
-            {about.image.caption && (
-              <figcaption className="mt-3.5 flex items-center justify-between gap-4 border-b border-forest/10 pb-3 text-xs text-muted">
-                <span>{about.image.caption}</span>
-                {about.image.attribution && (
-                  <span className="shrink-0 text-muted/75">
-                    {about.image.attribution}
-                  </span>
-                )}
-              </figcaption>
-            )}
-          </figure>
-        </Reveal>
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-forest/70">
+              {brand.name}
+            </p>
+          </div>
+        </RevealOnScroll>
 
-        <Reveal delay={0.08} className="space-y-8 lg:col-span-6">
-          <div id="about-heading">
-            <SectionHeader
+        <RevealOnScroll delayMs={80} className="space-y-7 lg:col-span-7">
+          <div id="tentang-heading">
+            <SectionHeading
+              index={about.index}
               eyebrow={about.eyebrow}
-              title={about.title}
-              draftNote="Draf profil"
+              headline={about.headline}
             />
           </div>
 
-          <div className="space-y-4 text-base leading-[1.75] text-body sm:text-[1.0625rem]">
+          <div className="space-y-5 border-t border-forest/12 pt-6 text-base leading-[1.8] text-muted sm:text-lg">
             {about.paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </div>
-
-          <div className="grid gap-6 border-t border-forest/15 pt-6 sm:grid-cols-2">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-agri">
-                Fokus Utama
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-forest">
-                Informasi profil, kegiatan pertanian, dan komunikasi terbuka.
-              </p>
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-agri">
-                Status Latar Belakang
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                {about.historyNote}
-              </p>
-            </div>
-          </div>
-        </Reveal>
+        </RevealOnScroll>
       </div>
     </section>
   );

@@ -1,29 +1,25 @@
-import { Navbar } from "@/components/layout/Navbar";
+import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { Marquee } from "@/components/sections/Marquee";
 import { AboutSection } from "@/components/sections/AboutSection";
-import { VisionMissionSection } from "@/components/sections/VisionMissionSection";
-import { ProgramsSection } from "@/components/sections/ProgramsSection";
-import { ValuesSection } from "@/components/sections/ValuesSection";
-import { GallerySection } from "@/components/sections/GallerySection";
-import { CtaSection } from "@/components/sections/CtaSection";
-import { ContactSection } from "@/components/sections/ContactSection";
+import { OfferingsSection } from "@/components/sections/OfferingsSection";
+import { BenefitsSection } from "@/components/sections/BenefitsSection";
+import { FinalCTA } from "@/components/sections/FinalCTA";
 import { FloatingWhatsApp } from "@/components/whatsapp/FloatingWhatsApp";
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-canvas text-body">
-      <Navbar />
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-ink">
+      <Header />
 
       <main id="konten-utama" className="flex-1">
         <HeroSection />
+        <Marquee />
         <AboutSection />
-        <VisionMissionSection />
-        <ProgramsSection />
-        <ValuesSection />
-        <GallerySection />
-        <CtaSection />
-        <ContactSection />
+        <OfferingsSection />
+        <BenefitsSection />
+        <FinalCTA />
       </main>
 
       <Footer />

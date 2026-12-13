@@ -1,30 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
-import { siteContent } from "@/data/content";
-import { MotionProvider } from "@/components/motion/MotionProvider";
+import { siteContent } from "@/data/siteContent";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-jakarta",
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const siteTitle = "ANAK GEMILANG — Inisiatif & Kolaborasi Bidang Pertanian";
+const siteTitle = "ANAK GEMILANG — Pertanian & Kolaborasi";
 const siteDescription =
-  "Landing page resmi Anak Gemilang untuk memperkenalkan profil, visi, misi, rencana program pertanian, galeri visual, serta saluran komunikasi langsung melalui WhatsApp.";
+  "Landing page resmi ANAK GEMILANG di bidang pertanian untuk memperkenalkan identitas, penawaran diskusi, dan komunikasi langsung melalui WhatsApp.";
 
 export const viewport: Viewport = {
-  themeColor: "#173B2D",
+  themeColor: "#183D2B",
   width: "device-width",
   initialScale: 1,
 };
@@ -38,8 +38,7 @@ export const metadata: Metadata = {
     "Anak Gemilang",
     "Pertanian",
     "Agrikultur Indonesia",
-    "Komunitas Pertanian",
-    "Program Pertanian",
+    "Kolaborasi Pertanian",
   ],
   ...(siteConfig.siteUrl
     ? {
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
         url: "/images/brand/og-cover.jpg",
         width: 1200,
         height: 630,
-        alt: "Lanskap pertanian hijau sebagai sampul informasi Anak Gemilang",
+        alt: "Ilustrasi lanskap pertanian hijau untuk ANAK GEMILANG",
       },
     ],
   },
@@ -92,12 +91,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${plusJakartaSans.variable} ${inter.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-canvas text-body selection:bg-agri/20 selection:text-forest">
+      <body className="min-h-full flex flex-col bg-cream text-ink selection:bg-leaf/20 selection:text-forest">
         <a
           href="#konten-utama"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-gold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-sage"
         >
           Lewati ke konten utama
         </a>
@@ -105,7 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <MotionProvider>{children}</MotionProvider>
+        {children}
       </body>
     </html>
   );
