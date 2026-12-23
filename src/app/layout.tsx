@@ -1,30 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { siteContent } from "@/data/siteContent";
 
-const fraunces = Fraunces({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
   style: ["normal", "italic"],
-  variable: "--font-display",
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const siteTitle = "ANAK GEMILANG — Pertanian & Kolaborasi";
+const siteTitle = "ANAK GEMILANG — Komunitas Nasional & Internasional";
 const siteDescription =
-  "Landing page resmi ANAK GEMILANG di bidang pertanian untuk memperkenalkan identitas, penawaran diskusi, dan komunikasi langsung melalui WhatsApp.";
+  "Wadah bagi anak muda Indonesia maupun internasional yang memiliki jiwa pengusaha untuk bertemu, berkolaborasi, dan bergerak bersama.";
 
 export const viewport: Viewport = {
-  themeColor: "#183D2B",
+  themeColor: "#0B0B0A",
   width: "device-width",
   initialScale: 1,
 };
@@ -36,9 +36,10 @@ export const metadata: Metadata = {
   applicationName: siteContent.brand.name,
   keywords: [
     "Anak Gemilang",
-    "Pertanian",
-    "Agrikultur Indonesia",
-    "Kolaborasi Pertanian",
+    "Komunitas Pengusaha Muda",
+    "Komunitas Bisnis Nasional Internasional",
+    "Kolaborasi Bisnis",
+    "Purwokerto",
   ],
   ...(siteConfig.siteUrl
     ? {
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
         url: "/images/brand/og-cover.jpg",
         width: 1200,
         height: 630,
-        alt: "Ilustrasi lanskap pertanian hijau untuk ANAK GEMILANG",
+        alt: "ANAK GEMILANG — Komunitas Pengusaha Muda Nasional & Internasional",
       },
     ],
   },
@@ -81,22 +82,30 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@type": "Organization",
     name: siteContent.brand.name,
     description: siteDescription,
+    email: siteContent.contact.email,
+    telephone: `+${siteConfig.whatsappNumber}`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Purwokerto",
+      addressRegion: "Jawa Tengah",
+      addressCountry: "ID",
+    },
   };
 
   if (siteConfig.siteUrl) {
     organizationJsonLd.url = siteConfig.siteUrl;
-    organizationJsonLd.logo = `${siteConfig.siteUrl}${siteContent.brand.logoFull.src}`;
+    organizationJsonLd.logo = `${siteConfig.siteUrl}${siteContent.brand.logoSymbol.src}`;
   }
 
   return (
     <html
       lang="id"
-      className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-cream text-ink selection:bg-leaf/20 selection:text-forest">
+      <body className="min-h-full flex flex-col bg-cream text-ink selection:bg-obsidian selection:text-cream">
         <a
           href="#konten-utama"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-sage"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-obsidian focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-cream focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-obsidian"
         >
           Lewati ke konten utama
         </a>

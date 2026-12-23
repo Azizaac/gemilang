@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
-const BUILD_DATE = "2026-12-13";
+const BUILD_DATE = "2026-12-23";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!siteConfig.siteUrl) {
@@ -12,8 +12,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: siteConfig.siteUrl,
       lastModified: BUILD_DATE,
-      changeFrequency: "monthly",
+      changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: `${siteConfig.siteUrl}/daftar`,
+      lastModified: BUILD_DATE,
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
   ];
 }

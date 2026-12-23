@@ -1,55 +1,97 @@
-import { siteConfig } from "@/config/site";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
-import { getWhatsAppStatus } from "@/lib/whatsapp";
-import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function FinalCTA() {
-  const { finalCta, whatsapp } = siteContent;
-  const { isConfigured } = getWhatsAppStatus(siteConfig.whatsappNumber);
+  const { brand, membershipCta } = siteContent;
 
   return (
     <section
-      id="kontak"
-      aria-labelledby="kontak-heading"
-      className="bg-forest py-20 text-cream sm:py-28 lg:py-32"
+      aria-labelledby="membership-cta-heading"
+      className="border-t border-obsidian/10 bg-cream-tint py-20 md:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1380px] px-5 md:px-10 lg:px-14">
         <RevealOnScroll>
-          <div className="flex flex-col gap-10 border-y border-cream/15 py-12 sm:py-16 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl space-y-4">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-8 bg-sage/70" />
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-sage">
-                  {finalCta.eyebrow}
-                </span>
+          <div className="obsidian-grid rounded-[28px] bg-obsidian px-6 py-12 text-cream shadow-lift md:px-12 md:py-16">
+            <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16">
+              {/* Left CTA Column */}
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white p-1.5">
+                    <Image
+                      src={brand.logoSymbol.src}
+                      alt={brand.logoSymbol.alt}
+                      width={brand.logoSymbol.width}
+                      height={brand.logoSymbol.height}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                  </span>
+                  <span className="text-[11.5px] font-bold uppercase tracking-[0.2em] text-cream-muted">
+                    {membershipCta.label}
+                  </span>
+                </div>
+
+                <h2
+                  id="membership-cta-heading"
+                  className="mt-6 text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-cream"
+                >
+                  Siap bertumbuh dan{" "}
+                  <span className="font-editorial font-normal italic tracking-[-0.01em]">
+                    berkolaborasi
+                  </span>{" "}
+                  bersama Anak Gemilang?
+                </h2>
+
+                <p className="mt-4 max-w-[52ch] text-[15.5px] leading-relaxed text-cream-muted">
+                  {membershipCta.description}
+                </p>
+
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <Link
+                    href="/daftar?peran=anggota"
+                    className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cream px-6.5 py-3 text-[14px] font-bold text-obsidian transition-colors duration-150 hover:bg-cream-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+                  >
+                    <span>{membershipCta.primaryCtaLabel}</span>
+                    <ArrowRight
+                      className="size-4 shrink-0 transition-transform duration-150 motion-safe:group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+
+                  <Link
+                    href="/daftar?peran=pengurus"
+                    className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-cream/24 bg-obsidian-soft px-6 py-3 text-[14px] font-semibold text-cream transition-colors duration-150 hover:border-cream hover:bg-obsidian-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+                  >
+                    <span>{membershipCta.secondaryCtaLabel}</span>
+                    <ArrowUpRight
+                      className="size-4 shrink-0 transition-transform duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
               </div>
 
-              <h2
-                id="kontak-heading"
-                className="font-display text-3xl leading-[1.12] font-semibold tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.75rem]"
-              >
-                {finalCta.headline}
-              </h2>
-
-              <p className="text-base leading-relaxed text-cream/80 sm:text-lg">
-                {finalCta.description}
-              </p>
-            </div>
-
-            <div className="flex shrink-0 flex-col items-start gap-3 lg:items-end">
-              <WhatsAppButton
-                label={finalCta.buttonLabel}
-                message={whatsapp.defaultMessage}
-                variant="cream"
-                size="lg"
-                disabledSurface="dark"
-              />
-              {!isConfigured && (
-                <p className="max-w-xs text-xs leading-relaxed text-cream/75 lg:text-right">
-                  {whatsapp.unconfiguredNotice}
-                </p>
-              )}
+              {/* Right Onboarding Steps */}
+              <ol className="divide-y divide-cream/14 border-y border-cream/14">
+                {membershipCta.steps.map((step) => (
+                  <li key={step.number} className="flex items-start gap-5 py-5">
+                    <span className="font-editorial text-[30px] leading-none italic text-cream/45">
+                      {step.number}
+                    </span>
+                    <div>
+                      <h3 className="text-[16px] font-extrabold text-cream">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-cream-muted">
+                        {step.description}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </RevealOnScroll>

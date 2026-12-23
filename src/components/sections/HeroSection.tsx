@@ -1,77 +1,144 @@
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Globe,
+  GraduationCap,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 import { siteContent } from "@/data/siteContent";
-import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
-import { SubtleParallax } from "@/components/ui/SubtleParallax";
 
 export function HeroSection() {
-  const { hero, whatsapp } = siteContent;
+  const { hero } = siteContent;
 
   return (
     <section
       id="beranda"
       aria-labelledby="hero-heading"
-      className="bg-cream pt-12 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28"
+      className="cream-grid relative overflow-hidden bg-cream pt-10 pb-16 text-obsidian md:pt-14 md:pb-20 lg:pt-16 lg:pb-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="hero-fade-up flex items-center gap-3">
-          <span aria-hidden="true" className="h-px w-8 bg-soil" />
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-forest/80">
-            {hero.eyebrow}
-          </p>
-        </div>
-
-        <h1
-          id="hero-heading"
-          className="hero-fade-up hero-delay-1 mt-5 max-w-4xl font-display text-4xl leading-[1.08] font-semibold tracking-[-0.025em] text-forest sm:text-5xl lg:text-[4rem]"
-        >
-          {hero.headline}
-        </h1>
-
-        <div className="hero-fade-up hero-delay-2 mt-7 grid gap-7 lg:grid-cols-12 lg:items-end">
-          <p className="max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:col-span-7">
-            {hero.description}
-          </p>
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:justify-end">
-            <WhatsAppButton
-              label={hero.primaryCtaLabel}
-              message={whatsapp.defaultMessage}
-              variant="forest"
-              size="lg"
-            />
-            <a
-              href={hero.secondaryCtaHref}
-              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-forest/20 px-5 py-3 text-sm font-semibold text-forest transition-colors hover:border-forest hover:bg-forest/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
-            >
-              <span>{hero.secondaryCtaLabel}</span>
-              <ArrowDown
-                className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-y-0.5"
+      <div className="relative mx-auto w-full max-w-[1380px] px-5 md:px-10 lg:px-14">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+          {/* Left Editorial Typography Column */}
+          <div>
+            <div className="hero-rise inline-flex items-center gap-2.5 rounded-full border border-obsidian/16 bg-cream-light px-4 py-1.5 shadow-[0_2px_10px_-6px_rgba(10,10,9,0.18)]">
+              <span
                 aria-hidden="true"
+                className="size-2 rounded-full bg-obsidian"
               />
-            </a>
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-obsidian">
+                {hero.badge}
+              </span>
+            </div>
+
+            <h1
+              id="hero-heading"
+              className="hero-rise hero-delay-1 mt-7 text-[clamp(2.8rem,6.2vw,5.1rem)] font-extrabold leading-[0.94] tracking-[-0.045em] text-obsidian"
+            >
+              {hero.headlinePrefix}
+              <span className="font-editorial font-normal italic tracking-[-0.01em] text-obsidian">
+                {hero.headlineHighlight}
+              </span>
+              {hero.headlineSuffix}
+            </h1>
+
+            <p className="hero-rise hero-delay-2 mt-6 max-w-[58ch] text-[15.5px] leading-[1.75] text-muted sm:text-[17px]">
+              {hero.description}
+            </p>
+
+            {/* Dual High-Contrast CTAs */}
+            <div className="hero-rise hero-delay-3 mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                href="/daftar?peran=anggota"
+                className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-obsidian px-6.5 py-3 text-[14.5px] font-bold text-cream shadow-soft transition-colors duration-150 hover:bg-obsidian-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian"
+              >
+                <Users className="size-4 shrink-0" aria-hidden="true" />
+                <span>{hero.memberCtaLabel}</span>
+                <ArrowRight
+                  className="size-4 shrink-0 transition-transform duration-150 motion-safe:group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+
+              <Link
+                href="/daftar?peran=pengurus"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-obsidian/22 bg-cream-light px-5.5 py-3 text-[14px] font-semibold text-obsidian transition-colors duration-150 hover:border-obsidian hover:bg-cream-tint/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian"
+              >
+                <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
+                <span>{hero.committeeCtaLabel}</span>
+                <span className="rounded-full bg-obsidian px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-cream">
+                  {hero.committeeBadge}
+                </span>
+              </Link>
+            </div>
+
+            {/* Audience Strip: Icon + SMA, SMK, KULIAH, PEKERJA MUDA */}
+            <div className="hero-rise hero-delay-3 mt-10 border-t border-obsidian/14 pt-5">
+              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[12px] font-bold tracking-[0.1em] text-muted">
+                <GraduationCap
+                  className="size-4 shrink-0 text-obsidian"
+                  aria-hidden="true"
+                />
+                <span className="sr-only">Terbuka untuk kalangan:</span>
+                {hero.audiences.map((segment, index) => (
+                  <span
+                    key={segment}
+                    className="inline-flex items-center gap-3.5"
+                  >
+                    <span className="text-obsidian">{segment}</span>
+                    {index < hero.audiences.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="size-1 rounded-full bg-obsidian/30"
+                      />
+                    )}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Framed Editorial Photography Column with Obsidian Contrast Bars */}
+          <div className="hero-rise hero-delay-2">
+            <figure className="overflow-hidden rounded-[26px] border border-obsidian/16 bg-obsidian shadow-lift">
+              <div className="flex items-center justify-between border-b border-cream/12 bg-obsidian px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-cream-muted">
+                <span className="inline-flex items-center gap-2 text-cream">
+                  <Globe className="size-3.5" aria-hidden="true" />
+                  <span>Nasional & Internasional</span>
+                </span>
+                <span className="hidden sm:inline">Purwokerto · Global</span>
+              </div>
+
+              <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/6]">
+                <Image
+                  src={hero.image.src}
+                  alt={hero.image.alt}
+                  width={hero.image.width}
+                  height={hero.image.height}
+                  preload
+                  fetchPriority="high"
+                  sizes="(max-width: 1024px) 100vw, 44vw"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+
+              <figcaption className="flex items-center justify-between gap-3 border-t border-cream/12 bg-obsidian px-5 py-4 text-cream">
+                <div className="min-w-0">
+                  <p className="truncate text-[13.5px] font-extrabold tracking-[-0.01em] text-cream">
+                    {hero.floatingBadgeTitle}
+                  </p>
+                  <p className="truncate text-[12px] text-cream-muted">
+                    {hero.floatingBadgeSubtitle}
+                  </p>
+                </div>
+                <span className="hidden shrink-0 rounded-full border border-cream/20 bg-obsidian-soft px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-cream sm:inline-block">
+                  Bisnis & Relasi
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </div>
-
-        <figure className="hero-fade-up hero-delay-3 mt-12 sm:mt-16">
-          <SubtleParallax className="rounded-xl bg-forest/5 sm:rounded-2xl">
-            <div className="hero-image-reveal relative aspect-[16/10] sm:aspect-[21/9]">
-              <Image
-                src={hero.image.src}
-                alt={hero.image.alt}
-                width={hero.image.width}
-                height={hero.image.height}
-                preload
-                fetchPriority="high"
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className="h-full w-full object-cover object-[50%_45%]"
-              />
-            </div>
-          </SubtleParallax>
-          <figcaption className="mt-3 text-xs text-muted">
-            {hero.image.caption}
-          </figcaption>
-        </figure>
       </div>
     </section>
   );

@@ -1,73 +1,291 @@
 import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  Clock,
+  Download,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { siteContent } from "@/data/siteContent";
-import { getWhatsAppStatus, getWhatsAppUrl } from "@/lib/whatsapp";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { CurrentYear } from "@/components/ui/CurrentYear";
 
-export function Footer() {
-  const { brand, navigation, footer, whatsapp } = siteContent;
-  const { isConfigured, normalizedNumber } = getWhatsAppStatus(
-    siteConfig.whatsappNumber
+function SocialIcon({
+  platform,
+}: {
+  platform: "instagram" | "tiktok" | "facebook";
+}) {
+  if (platform === "instagram") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="size-4"
+        aria-hidden="true"
+      >
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+      </svg>
+    );
+  }
+
+  if (platform === "tiktok") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="size-4"
+        aria-hidden="true"
+      >
+        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4"
+      aria-hidden="true"
+    >
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
   );
+}
+
+export function Footer() {
+  const { brand, navigation, contact, about, footer, whatsapp } = siteContent;
   const waHref = getWhatsAppUrl(
     siteConfig.whatsappNumber,
     whatsapp.defaultMessage
   );
 
   return (
-    <footer className="mt-auto border-t border-forest/12 bg-cream pt-12 pb-24 sm:pt-14 sm:pb-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-          <div className="space-y-3">
-            <a
-              href="#beranda"
-              aria-label="ANAK GEMILANG — Kembali ke atas"
-              className="inline-flex w-fit items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+    <footer
+      id="kontak"
+      className="mt-auto border-t border-cream/12 bg-obsidian text-cream"
+    >
+      <div className="mx-auto w-full max-w-[1380px] px-5 pt-16 pb-10 md:px-10 md:pt-20 lg:px-14">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.45fr_0.85fr_1.15fr_0.95fr]">
+          {/* Col 1: Brand & Primary CTA */}
+          <div className="space-y-5">
+            <Link
+              href="/"
+              aria-label="Anak Gemilang — Kembali ke beranda"
+              className="inline-flex w-fit items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
             >
-              <Image
-                src={brand.logoFull.src}
-                alt={brand.logoFull.alt}
-                width={brand.logoFull.width}
-                height={brand.logoFull.height}
-                loading="lazy"
-                className="h-10 w-auto object-contain"
+              <span className="flex size-10 items-center justify-center overflow-hidden rounded-[10px] bg-white p-1.5">
+                <Image
+                  src={brand.logoSymbol.src}
+                  alt={brand.logoSymbol.alt}
+                  width={brand.logoSymbol.width}
+                  height={brand.logoSymbol.height}
+                  loading="lazy"
+                  className="h-full w-full object-contain"
+                />
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className="text-[15px] font-extrabold tracking-[-0.02em] text-cream">
+                  {brand.wordmarkTop}
+                </span>
+                <span className="mt-1 text-[9.5px] font-semibold tracking-[0.24em] text-cream-muted">
+                  {brand.wordmarkBottom}
+                </span>
+              </span>
+            </Link>
+
+            <p className="max-w-sm text-[14.5px] leading-relaxed text-cream-muted">
+              {brand.shortDescription}
+            </p>
+
+            <Link
+              href="/daftar"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-[13.5px] font-bold text-obsidian transition-colors duration-150 hover:bg-cream-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+            >
+              <span>Bergabung sekarang</span>
+              <ArrowUpRight
+                className="size-4 shrink-0 transition-transform duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                aria-hidden="true"
               />
-            </a>
-            <p className="text-sm text-muted">{footer.tagline}</p>
+            </Link>
           </div>
 
-          <nav aria-label="Navigasi footer" className="flex flex-wrap gap-6">
-            {navigation.map((item) => (
+          {/* Col 2: Navigation */}
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-cream-muted">
+              Navigasi
+            </p>
+            <nav aria-label="Navigasi footer" className="mt-4 flex flex-col gap-3">
+              {navigation.map((item) => (
+                <Link
+                  key={item.sectionId}
+                  href={item.href}
+                  className="w-fit text-[14px] text-cream/80 transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+                >
+                  {item.label}
+                </Link>
+              ))}
               <a
-                key={item.sectionId}
-                href={item.href}
-                className="text-sm font-medium text-muted transition-colors hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+                href={about.companyProfile.href}
+                download={about.companyProfile.fileName}
+                className="inline-flex w-fit items-center gap-1.5 text-[14px] text-cream/80 transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
               >
-                {item.label}
+                <Download className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>Company Profile</span>
               </a>
-            ))}
-          </nav>
-        </div>
+            </nav>
+          </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-forest/10 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © <CurrentYear /> {footer.copyrightOwner}.
-          </p>
-          <p>
-            WhatsApp:{" "}
-            {isConfigured ? (
+          {/* Col 3: Tentang Kami / Kontak Resmi */}
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-cream-muted">
+              {contact.sectionTitle}
+            </p>
+            <p className="mt-4 text-[15px] font-bold text-cream">
+              {contact.brandName}
+            </p>
+            <ul className="mt-3 space-y-2.5 text-[14px] text-cream-muted">
+              <li className="flex items-start gap-2.5">
+                <MapPin
+                  className="mt-0.5 size-4 shrink-0 text-cream/75"
+                  aria-hidden="true"
+                />
+                <span>Alamat: {contact.address}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Clock
+                  className="mt-0.5 size-4 shrink-0 text-cream/75"
+                  aria-hidden="true"
+                />
+                <span>Jam Operasional: {contact.hours}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone
+                  className="mt-0.5 size-4 shrink-0 text-cream/75"
+                  aria-hidden="true"
+                />
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tabular-nums transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+                >
+                  No Telp: {contact.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Mail
+                  className="mt-0.5 size-4 shrink-0 text-cream/75"
+                  aria-hidden="true"
+                />
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="break-all transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+                >
+                  {contact.email}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: Komunitas & Media Sosial */}
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-cream-muted">
+              Komunitas
+            </p>
+            <div className="mt-4 flex flex-col gap-3 text-[14px]">
+              <Link
+                href="/daftar?peran=anggota"
+                className="w-fit text-cream/80 transition-colors hover:text-cream"
+              >
+                Bergabung Anggota
+              </Link>
+              <Link
+                href="/daftar?peran=pengurus"
+                className="inline-flex w-fit items-center gap-2 text-cream/80 transition-colors hover:text-cream"
+              >
+                <span>Bergabung Pengurus</span>
+                <span className="rounded-full border border-cream/25 px-2 py-0.5 text-[10px] font-bold tracking-[0.12em] text-cream">
+                  TERBATAS
+                </span>
+              </Link>
               <a
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-forest underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-forest"
+                className="w-fit text-cream/80 transition-colors hover:text-cream"
               >
-                +{normalizedNumber}
+                WhatsApp Pengurus
               </a>
-            ) : (
-              <span>Segera hadir</span>
-            )}
+            </div>
+
+            <div className="mt-6">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-cream-muted">
+                Media Sosial
+              </p>
+              <div className="mt-3 flex items-center gap-2.5">
+                {contact.socials.map((social) =>
+                  social.href ? (
+                    <a
+                      key={social.platform}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      className="inline-flex size-10 items-center justify-center rounded-full border border-cream/18 bg-obsidian-soft text-cream transition-colors duration-150 hover:border-cream hover:bg-cream hover:text-obsidian focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+                    >
+                      <SocialIcon platform={social.platform} />
+                    </a>
+                  ) : (
+                    <span
+                      key={social.platform}
+                      role="img"
+                      aria-label={`${social.label} (tautan akun resmi segera ditambahkan)`}
+                      title={`${social.label} — tautan akun segera dihubungkan`}
+                      className="inline-flex size-10 items-center justify-center rounded-full border border-cream/18 bg-obsidian-soft text-cream-muted transition-colors duration-150 hover:border-cream/45 hover:text-cream"
+                    >
+                      <SocialIcon platform={social.platform} />
+                    </span>
+                  )
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Editorial Oversized Brand Lockup */}
+        <div
+          aria-hidden="true"
+          className="mt-14 overflow-hidden border-t border-cream/12 pt-8 select-none"
+        >
+          <p className="text-center text-[clamp(2.6rem,11vw,8.75rem)] font-extrabold leading-[0.88] tracking-[-0.05em] text-cream/[0.08]">
+            ANAK GEMILANG
           </p>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-3 border-t border-cream/12 pt-6 text-xs text-cream-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © <CurrentYear /> {footer.copyrightOwner}. Seluruh hak cipta
+            dilindungi.
+          </p>
+          <p>{footer.builtNote}</p>
         </div>
       </div>
     </footer>

@@ -1,4 +1,7 @@
-const rawWhatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
+const DEFAULT_WHATSAPP_NUMBER = "6287844461289";
+
+const rawWhatsappNumber =
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? DEFAULT_WHATSAPP_NUMBER;
 const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 
 function normalizeSiteUrl(url: string): string {
@@ -14,13 +17,7 @@ function normalizeSiteUrl(url: string): string {
 
 export const siteConfig = {
   name: "ANAK GEMILANG",
-  whatsappNumber: rawWhatsappNumber.trim(),
+  whatsappNumber: rawWhatsappNumber.trim() || DEFAULT_WHATSAPP_NUMBER,
   siteUrl: normalizeSiteUrl(rawSiteUrl),
   isDevelopment: process.env.NODE_ENV === "development",
 } as const;
-
-if (typeof window === "undefined" && !siteConfig.whatsappNumber.replace(/\D/g, "")) {
-  console.warn(
-    "[Anak Gemilang] NEXT_PUBLIC_WHATSAPP_NUMBER belum dikonfigurasi. CTA WhatsApp akan berada dalam mode nonaktif sampai nomor resmi ditambahkan di environment variables."
-  );
-}
