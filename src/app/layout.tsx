@@ -58,9 +58,10 @@ export const metadata: Metadata = {
     ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}),
     images: [
       {
-        url: "/images/brand/og-cover.jpg",
+        url: "/images/brand/og-anak-gemilang-v2.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "ANAK GEMILANG — Komunitas Pengusaha Muda Nasional & Internasional",
       },
     ],
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/images/brand/og-cover.jpg"],
+    images: ["/images/brand/og-anak-gemilang-v2.jpg"],
   },
   robots: {
     index: true,
