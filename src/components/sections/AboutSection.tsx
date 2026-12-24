@@ -1,10 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import { Download, FileText } from "lucide-react";
-import { siteContent } from "@/data/siteContent";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function AboutSection() {
-  const { about } = siteContent;
+  const { content } = useLanguage();
+  const { about } = content;
 
   return (
     <section
@@ -14,7 +17,7 @@ export function AboutSection() {
     >
       <div className="mx-auto w-full max-w-[1380px] px-5 md:px-10 lg:px-14">
         <div className="grid gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-16">
-          {/* Left: Architectural Photo Frame + High-Contrast Obsidian Company Profile Bar */}
+          {/* Left: Architectural Photo Frame + Obsidian Company Profile Bar */}
           <RevealOnScroll className="order-2 space-y-4 lg:order-1 lg:sticky lg:top-24">
             <div className="overflow-hidden rounded-[22px] border border-obsidian/12 bg-cream-light shadow-soft">
               <div className="relative aspect-[4/3]">
@@ -37,10 +40,10 @@ export function AboutSection() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[14px] font-bold text-cream">
-                    Company Profile
+                    {about.companyProfile.title}
                   </p>
                   <p className="text-[12.5px] text-cream-muted">
-                    Profil resmi Anak Gemilang (PDF)
+                    {about.companyProfile.description}
                   </p>
                 </div>
               </div>
@@ -54,7 +57,7 @@ export function AboutSection() {
                   className="size-3.5 shrink-0 transition-transform duration-150 motion-safe:group-hover:translate-y-0.5"
                   aria-hidden="true"
                 />
-                <span>Unduh PDF</span>
+                <span>{about.companyProfile.buttonLabel}</span>
               </a>
             </div>
           </RevealOnScroll>
@@ -67,20 +70,20 @@ export function AboutSection() {
 
             <h2
               id="about-heading"
-              className="mt-3 text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-obsidian"
+              className="mt-3 text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-obsidian"
             >
-              Komunitas yang tumbuh dari{" "}
+              {about.headlinePrefix}
               <span className="font-editorial font-normal italic tracking-[-0.01em]">
-                Rasa Kepedulian.
+                {about.headlineItalic}
               </span>
+              {about.headlineSuffix}
             </h2>
 
             <p className="mt-5 max-w-[60ch] text-[15.5px] leading-[1.78] text-muted sm:text-[16.5px]">
               {about.story}
             </p>
 
-            {/* 4 Pillars: High-Contrast Architectural Cells that invert on hover */}
-            <ol className="mt-10 grid overflow-hidden rounded-[22px] border border-obsidian/16 bg-obsidian/16 gap-px sm:grid-cols-2">
+            <ol className="mt-10 grid gap-px overflow-hidden rounded-[22px] border border-obsidian/16 bg-obsidian/16 sm:grid-cols-2">
               {about.pillars.map((pillar) => (
                 <li
                   key={pillar.number}

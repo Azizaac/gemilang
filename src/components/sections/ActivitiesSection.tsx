@@ -11,7 +11,7 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import { siteContent } from "@/data/siteContent";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { ActivityItem } from "@/types/content";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { cn } from "@/lib/utils";
@@ -33,7 +33,8 @@ function ActivityIcon({ icon }: { icon: ActivityItem["icon"] }) {
 }
 
 export function ActivitiesSection() {
-  const { activities } = siteContent;
+  const { content } = useLanguage();
+  const { activities } = content;
   const [activeIndex, setActiveIndex] = useState(0);
 
   const networkingImage = activities.items[0]?.image;
@@ -58,12 +59,13 @@ export function ActivitiesSection() {
             </p>
             <h2
               id="activities-heading"
-              className="mt-3 text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-obsidian"
+              className="mt-3 text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-obsidian"
             >
-              Beragam cara untuk terhubung dan{" "}
+              {activities.headlinePrefix}
               <span className="font-editorial font-normal italic tracking-[-0.01em]">
-                bertumbuh.
+                {activities.headlineItalic}
               </span>
+              {activities.headlineSuffix}
             </h2>
             <p className="mt-4 max-w-[58ch] text-[15.5px] leading-relaxed text-muted sm:text-[16.5px]">
               {activities.subtitle}
@@ -159,7 +161,7 @@ export function ActivitiesSection() {
                     {activeItem?.number} — {activeItem?.title}
                   </span>
                   <span className="shrink-0 text-[10.5px] font-bold uppercase tracking-[0.16em] text-cream-muted">
-                    Foto Contoh
+                    {activities.samplePhotoTag}
                   </span>
                 </figcaption>
               </figure>
@@ -190,7 +192,7 @@ export function ActivitiesSection() {
                     />
                   </div>
                   <p className="bg-cream-light px-3.5 py-2.5 text-[12px] font-bold text-obsidian">
-                    01 · Networking & Belajar
+                    {activities.thumbNetworkingLabel}
                   </p>
                 </button>
 
@@ -217,7 +219,7 @@ export function ActivitiesSection() {
                     />
                   </div>
                   <p className="bg-cream-light px-3.5 py-2.5 text-[12px] font-bold text-obsidian">
-                    05 · Table Talk / Kopdar
+                    {activities.thumbKopdarLabel}
                   </p>
                 </button>
               </div>

@@ -1,11 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { siteContent } from "@/data/siteContent";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function FinalCTA() {
-  const { brand, membershipCta } = siteContent;
+  const { content } = useLanguage();
+  const { brand, membershipCta } = content;
 
   return (
     <section
@@ -36,13 +39,13 @@ export function FinalCTA() {
 
                 <h2
                   id="membership-cta-heading"
-                  className="mt-6 text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-cream"
+                  className="mt-6 text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-cream"
                 >
-                  Siap bertumbuh dan{" "}
+                  {membershipCta.headlinePrefix}
                   <span className="font-editorial font-normal italic tracking-[-0.01em]">
-                    berkolaborasi
-                  </span>{" "}
-                  bersama Anak Gemilang?
+                    {membershipCta.headlineItalic}
+                  </span>
+                  {membershipCta.headlineSuffix}
                 </h2>
 
                 <p className="mt-4 max-w-[52ch] text-[15.5px] leading-relaxed text-cream-muted">

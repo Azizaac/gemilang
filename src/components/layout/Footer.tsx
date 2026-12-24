@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -9,7 +11,7 @@ import {
   Phone,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { siteContent } from "@/data/siteContent";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { CurrentYear } from "@/components/ui/CurrentYear";
 
@@ -71,7 +73,9 @@ function SocialIcon({
 }
 
 export function Footer() {
-  const { brand, navigation, contact, about, footer, whatsapp } = siteContent;
+  const { content } = useLanguage();
+  const { brand, navigation, contact, about, footer, whatsapp, hero, header } =
+    content;
   const waHref = getWhatsAppUrl(
     siteConfig.whatsappNumber,
     whatsapp.defaultMessage
@@ -88,7 +92,7 @@ export function Footer() {
           <div className="space-y-5">
             <Link
               href="/"
-              aria-label="Anak Gemilang — Kembali ke beranda"
+              aria-label={header.backToHomeAria}
               className="inline-flex w-fit items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
             >
               <span className="flex size-10 items-center justify-center overflow-hidden rounded-[10px] bg-white p-1.5">
@@ -119,7 +123,7 @@ export function Footer() {
               href="/daftar"
               className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-[13.5px] font-bold text-obsidian transition-colors duration-150 hover:bg-cream-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
             >
-              <span>Bergabung sekarang</span>
+              <span>{footer.joinCta}</span>
               <ArrowUpRight
                 className="size-4 shrink-0 transition-transform duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
                 aria-hidden="true"
@@ -130,9 +134,9 @@ export function Footer() {
           {/* Col 2: Navigation */}
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-cream-muted">
-              Navigasi
+              {footer.navTitle}
             </p>
-            <nav aria-label="Navigasi footer" className="mt-4 flex flex-col gap-3">
+            <nav aria-label={footer.navTitle} className="mt-4 flex flex-col gap-3">
               {navigation.map((item) => (
                 <Link
                   key={item.sectionId}
@@ -148,7 +152,7 @@ export function Footer() {
                 className="inline-flex w-fit items-center gap-1.5 text-[14px] text-cream/80 transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
               >
                 <Download className="size-3.5 shrink-0" aria-hidden="true" />
-                <span>Company Profile</span>
+                <span>{footer.companyProfileLabel}</span>
               </a>
             </nav>
           </div>
@@ -167,14 +171,18 @@ export function Footer() {
                   className="mt-0.5 size-4 shrink-0 text-cream/75"
                   aria-hidden="true"
                 />
-                <span>Alamat: {contact.address}</span>
+                <span>
+                  {contact.addressLabel}: {contact.address}
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock
                   className="mt-0.5 size-4 shrink-0 text-cream/75"
                   aria-hidden="true"
                 />
-                <span>Jam Operasional: {contact.hours}</span>
+                <span>
+                  {contact.hoursLabel}: {contact.hours}
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone
@@ -187,7 +195,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="tabular-nums transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
                 >
-                  No Telp: {contact.phoneDisplay}
+                  {contact.phoneLabel}: {contact.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
@@ -208,22 +216,22 @@ export function Footer() {
           {/* Col 4: Komunitas & Media Sosial */}
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-cream-muted">
-              Komunitas
+              {footer.communityTitle}
             </p>
             <div className="mt-4 flex flex-col gap-3 text-[14px]">
               <Link
                 href="/daftar?peran=anggota"
                 className="w-fit text-cream/80 transition-colors hover:text-cream"
               >
-                Bergabung Anggota
+                {footer.joinMemberLink}
               </Link>
               <Link
                 href="/daftar?peran=pengurus"
                 className="inline-flex w-fit items-center gap-2 text-cream/80 transition-colors hover:text-cream"
               >
-                <span>Bergabung Pengurus</span>
+                <span>{footer.joinCommitteeLink}</span>
                 <span className="rounded-full border border-cream/25 px-2 py-0.5 text-[10px] font-bold tracking-[0.12em] text-cream">
-                  TERBATAS
+                  {hero.committeeBadge}
                 </span>
               </Link>
               <a
@@ -232,13 +240,13 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="w-fit text-cream/80 transition-colors hover:text-cream"
               >
-                WhatsApp Pengurus
+                {footer.whatsappCommitteeLink}
               </a>
             </div>
 
             <div className="mt-6">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-cream-muted">
-                Media Sosial
+                {footer.socialTitle}
               </p>
               <div className="mt-3 flex items-center gap-2.5">
                 {contact.socials.map((social) =>
@@ -257,8 +265,8 @@ export function Footer() {
                     <span
                       key={social.platform}
                       role="img"
-                      aria-label={`${social.label} (tautan akun resmi segera ditambahkan)`}
-                      title={`${social.label} — tautan akun segera dihubungkan`}
+                      aria-label={`${social.label} (${footer.socialPendingNote})`}
+                      title={`${social.label} — ${footer.socialPendingNote}`}
                       className="inline-flex size-10 items-center justify-center rounded-full border border-cream/18 bg-obsidian-soft text-cream-muted transition-colors duration-150 hover:border-cream/45 hover:text-cream"
                     >
                       <SocialIcon platform={social.platform} />
@@ -282,8 +290,7 @@ export function Footer() {
 
         <div className="mt-6 flex flex-col gap-3 border-t border-cream/12 pt-6 text-xs text-cream-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <CurrentYear /> {footer.copyrightOwner}. Seluruh hak cipta
-            dilindungi.
+            © <CurrentYear /> {footer.copyrightOwner}. {footer.rightsReserved}
           </p>
           <p>{footer.builtNote}</p>
         </div>

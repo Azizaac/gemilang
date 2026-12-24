@@ -63,6 +63,38 @@ describe("Registration validation and sanitization", () => {
     assert.ok(result.errors.agree);
   });
 
+  it("returns localized validation errors and WhatsApp payloads for EN and ZH", () => {
+    const enRes = validateRegistration(
+      { ...validInput, email: "bad" },
+      ALLOWED_STATUSES,
+      "en"
+    );
+    assert.equal(enRes.isValid, false);
+    assert.ok(enRes.errors.email?.includes("Invalid email"));
+
+    const zhRes = validateRegistration(
+      { ...validInput, fullName: "陈明", city: "上海", email: "bad" },
+      ["大学生"],
+      "zh"
+    );
+    assert.equal(zhRes.isValid, false);
+    assert.ok(zhRes.errors.email?.includes("邮箱格式无效"));
+
+    const zhPayload = buildRegistrationPayload(
+      "6287844461289",
+      {
+        ...validInput,
+        fullName: "陈明",
+        city: "上海",
+        status: "大学生",
+        reason: "希望加入社区学习并与青年创业者合作。",
+      },
+      "zh"
+    );
+    assert.ok(zhPayload.message.includes("社区会员"));
+    assert.ok(zhPayload.url.startsWith("https://wa.me/6287844461289?text="));
+  });
+
   it("blocks honeypot-filled automated submissions silently", () => {
     const result = validateRegistration(
       { ...validInput, honeypot: "https://spam.example" },

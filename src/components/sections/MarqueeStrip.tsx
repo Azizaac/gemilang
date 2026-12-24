@@ -1,23 +1,29 @@
+"use client";
+
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { cn } from "@/lib/utils";
 
-interface MarqueeItem {
-  text: string;
-  italic?: boolean;
-}
-
 interface MarqueeStripProps {
-  items: MarqueeItem[];
+  slot: "primary" | "activities";
   direction?: "left" | "right";
   variant?: "cream" | "obsidian";
-  ariaLabel: string;
 }
 
 export function MarqueeStrip({
-  items,
+  slot,
   direction = "left",
-  variant = "cream",
-  ariaLabel,
+  variant = "obsidian",
 }: MarqueeStripProps) {
+  const { content } = useLanguage();
+  const items =
+    slot === "primary"
+      ? content.marquees.primary
+      : content.marquees.activities;
+  const ariaLabel =
+    slot === "primary"
+      ? content.marquees.primaryAriaLabel
+      : content.marquees.activitiesAriaLabel;
+
   const isDark = variant === "obsidian";
   const trackClass =
     direction === "right" ? "marquee-track-right" : "marquee-track-left";

@@ -1,11 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, CalendarDays } from "lucide-react";
-import { siteContent } from "@/data/siteContent";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
 
 export function AgendaSection() {
-  const { agenda, whatsapp } = siteContent;
+  const { content } = useLanguage();
+  const { agenda, whatsapp } = content;
 
   return (
     <section
@@ -21,12 +24,13 @@ export function AgendaSection() {
             </p>
             <h2
               id="agenda-heading"
-              className="mt-3 text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-obsidian"
+              className="mt-3 text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-obsidian"
             >
-              Acara &{" "}
+              {agenda.headlinePrefix}
               <span className="font-editorial font-normal italic tracking-[-0.01em]">
-                kegiatan komunitas.
+                {agenda.headlineItalic}
               </span>
+              {agenda.headlineSuffix}
             </h2>
             <p className="mt-4 max-w-[58ch] text-[15.5px] leading-relaxed text-muted sm:text-[16.5px]">
               {agenda.subtitle}
@@ -48,14 +52,14 @@ export function AgendaSection() {
                 <span>{agenda.cardTitle}</span>
               </div>
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream-muted">
-                Pengumuman Langsung Pengurus
+                {agenda.cardBadge}
               </span>
             </div>
 
             <div className="grid gap-8 px-6 py-10 md:px-8 md:py-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
               <div>
                 <h3 className="text-[22px] font-extrabold tracking-[-0.02em] text-obsidian sm:text-[26px]">
-                  Jadwal kegiatan terdekat sedang disiapkan.
+                  {agenda.cardHeadline}
                 </h3>
                 <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-muted">
                   {agenda.cardDescription}

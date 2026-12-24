@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -7,10 +9,11 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { siteContent } from "@/data/siteContent";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export function HeroSection() {
-  const { hero } = siteContent;
+  const { content } = useLanguage();
+  const { hero } = content;
 
   return (
     <section
@@ -34,7 +37,7 @@ export function HeroSection() {
 
             <h1
               id="hero-heading"
-              className="hero-rise hero-delay-1 mt-7 text-[clamp(2.8rem,6.2vw,5.1rem)] font-extrabold leading-[0.94] tracking-[-0.045em] text-obsidian"
+              className="hero-rise hero-delay-1 mt-7 text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[0.96] tracking-[-0.04em] text-obsidian"
             >
               {hero.headlinePrefix}
               <span className="font-editorial font-normal italic tracking-[-0.01em] text-obsidian">
@@ -73,14 +76,14 @@ export function HeroSection() {
               </Link>
             </div>
 
-            {/* Audience Strip: Icon + SMA, SMK, KULIAH, PEKERJA MUDA */}
+            {/* Audience Strip */}
             <div className="hero-rise hero-delay-3 mt-10 border-t border-obsidian/14 pt-5">
               <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[12px] font-bold tracking-[0.1em] text-muted">
                 <GraduationCap
                   className="size-4 shrink-0 text-obsidian"
                   aria-hidden="true"
                 />
-                <span className="sr-only">Terbuka untuk kalangan:</span>
+                <span className="sr-only">{hero.audiencesSrPrefix}</span>
                 {hero.audiences.map((segment, index) => (
                   <span
                     key={segment}
@@ -105,9 +108,9 @@ export function HeroSection() {
               <div className="flex items-center justify-between border-b border-cream/12 bg-obsidian px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-cream-muted">
                 <span className="inline-flex items-center gap-2 text-cream">
                   <Globe className="size-3.5" aria-hidden="true" />
-                  <span>Nasional & Internasional</span>
+                  <span>{hero.frameTopLeft}</span>
                 </span>
-                <span className="hidden sm:inline">Purwokerto · Global</span>
+                <span className="hidden sm:inline">{hero.frameTopRight}</span>
               </div>
 
               <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/6]">
@@ -133,7 +136,7 @@ export function HeroSection() {
                   </p>
                 </div>
                 <span className="hidden shrink-0 rounded-full border border-cream/20 bg-obsidian-soft px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-cream sm:inline-block">
-                  Bisnis & Relasi
+                  {hero.frameBottomTag}
                 </span>
               </figcaption>
             </figure>
